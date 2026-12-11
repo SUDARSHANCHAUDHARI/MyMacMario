@@ -43,7 +43,7 @@ hdiutil create \
 # ------------------------------------------------------------------
 echo "Mounting image..."
 MOUNT_DIR=$(hdiutil attach "$DMG_TMP" -readwrite -noverify -noautoopen \
-  | grep "^/dev" | tail -1 | awk '{print $NF}')
+  | grep "^/dev" | tail -1 | awk -F'\t' '{print $NF}')  # tab-split: volume name has spaces
 echo "Mounted at: $MOUNT_DIR"
 
 # Give Finder a moment to settle
